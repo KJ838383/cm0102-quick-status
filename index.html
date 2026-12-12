@@ -120,7 +120,7 @@ function show(){
   group('Lacks match practice (under -750)','blu',by(r=>r.cnt<-750,'cnt'),cnt);
   group('Close to lacking practice (-750 to -650)','amb',by(r=>r.cnt>=-750&&r.cnt<=-650,'cnt'),cnt);
   group('Unhappiness','red',by(r=>r.unhappy>0,'unhappy',-1),r=>`-${r.unhappy} CA`,'Taken off Current Ability in every match.');
-  group('Condition below 100%','amb',by(r=>r.cond<100,'cond'),r=>r.cond.toFixed(1)+'%');
+  group('Condition below 100%','amb',by(r=>r.cond<99.95,'cond'),r=>r.cond.toFixed(1)+'%');
   group('Morale below 10','red',by(r=>r.morale<10,'morale'),r=>`${r.morale} ${label(r.morale)}`);
   group('Injured','red',by(r=>r.injured,'cnt',-1),()=>'injured');
   const s=el('section',null,out),d=el('details',null,s);el('summary','Full table',d);
