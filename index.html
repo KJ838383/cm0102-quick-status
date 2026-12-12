@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CM0102 Squad Quick Status</title>
+<meta name="claude:search" content="A tool for Championship Manager 01/02 players. You open a .sav file and it shows who needs a rest, who lacks match practice, plus condition, morale, unhappiness and injuries. The file is read on your device only.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#14231c;--mute:#586a60;--line:#d3ddd7;--go:#1f6f4a;--on:#fff;--red:#b3261e;--amb:#8f5b00;--blu:#1d5c99;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101714;--card:#18221d;--ink:#e6efe9;--mute:#9db0a5;--line:#2b3a32;--go:#5fc795;--on:#08140e;--red:#ff8a80;--amb:#f0b84a;--blu:#82bdf5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101714;--card:#18221d;--ink:#e6efe9;--mute:#9db0a5;--line:#2b3a32;--go:#5fc795;--on:#08140e;--red:#ff8a80;--amb:#f0b84a;--blu:#82bdf5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1,h2{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;margin:0}
+h1{font-size:2rem;line-height:1.1}
+h2{font-size:1.2rem;margin-bottom:4px}
+p{margin:8px 0;color:var(--mute)}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.pick{display:block;text-align:center;background:var(--go);color:var(--on);font-weight:600;padding:14px;border-radius:8px;margin:16px 0;cursor:pointer}
+input:focus-visible+.pick,select:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+select{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+section{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:12px;border-left:5px solid var(--c,var(--line))}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}
+li b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--c,var(--ink))}
+.strip{position:relative;height:54px;margin:16px 0 4px;border-bottom:2px solid var(--line)}
+.strip i{position:absolute;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--go);opacity:.75}
+.strip u{position:absolute;top:0;bottom:0;border-left:2px dashed;text-decoration:none;font-size:.75rem;padding-left:3px}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{padding:5px 6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Squad quick status</h1>
+<p>Open a CM 01/02 save to see who needs a rest and who needs a game. The save stays on your device and is only read.</p>
+<input type="file" id="f" accept=".sav,application/octet-stream"><label class="pick" for="f">Choose a .sav file</label>
+<select id="club" hidden aria-label="Club"></select>
+<div id="out" aria-live="polite"></div>
+</main>
+<script id="core">
+async function readSave(file){
+  const L1=new TextDecoder('latin1');
+  const bytes=async(a,b)=>new Uint8Array(await file.slice(a,b).arrayBuffer());
+  const view=u=>new DataView(u.buffer,u.byteOffset,u.byteLength);
+  const str=(u,a,max)=>{let e=a;while(e<a+max&&u[e])e++;return L1.decode(u.subarray(a,e))};
+  const head=view(await bytes(0,12)), packed=head.getInt32(0,true)===4, n=head.getInt32(8,true);
+  if(!(n>0&&n<2000))throw new Error('not a save');
+  const dir=await bytes(12,12+268*n), dv=view(dir), blocks={};
+  for(let i=0;i<n;i++){const o=268*i;blocks[str(dir,o+8,260)]=[dv.getUint32(o,true),dv.getUint32(o+4,true)]}
+  const all=packed?await bytes(0,file.size):null;
+  async function block(name){
+    if(!blocks[name])return null;
+    const [pos,size]=blocks[name];
+    if(!packed)return bytes(pos,pos+size);
+    const out=new Uint8Array(size);let p=0,i=pos;
+    while(p<size){const b=all[i++];if(b<=128)out[p++]=b;else{const c=b-128;out.fill(all[i++],p,p+c);p+=c}}
+    return out;
+  }
+  const need=async k=>{const b=await block(k);if(!b)throw new Error('missing '+k);return b};
+  const names=async k=>{const b=await need(k),r=[];for(let o=0;o+60<=b.length;o+=60)r.push(str(b,o,51));return r};
+  const first=await names('first_names.dat'), second=await names('second_names.dat'), common=await names('common_names.dat');
+  const cb=await need('club.dat'), clubs=[];
+  for(let o=0;o+581<=cb.length;o+=581)clubs.push(str(cb,o+4,51));
+  const sb=await need('staff.dat'), s=view(sb), pb=await need('player.dat'), ib=await need('injury.dat'), inj=view(ib);
+  const gb=await block('general.dat'), unhappy={};let date='';
+  if(gb){const g=view(gb),day=g.getInt16(3944,true),year=g.getInt16(3946,true);
+    date=new Date(Date.UTC(year,0,1+day)).toISOString().slice(0,10);
+    const c=g.getInt32(4003,true);for(let i=0;i<c;i++)unhappy[i]=gb[4007+79*i+10]}
+  const fog=await block('fog.dat'), manager=fog&&fog.length>=9?view(fog).getInt32(5,true):-1;
+  const squads={};let mine=-1;
+  for(let o=0;o+110<=sb.length;o+=110){
+    const id=s.getInt32(o,true), club=s.getInt32(o+57,true), pl=s.getInt32(o+97,true);
+    if(id===manager&&club>=0&&club<clubs.length)mine=club;
+    if(club<0||club>=clubs.length||pl<0||(pl+1)*70>pb.length||31*id+31>ib.length||id<0)continue;
+    const c=s.getInt32(o+12,true), sn=s.getInt32(o+8,true), fn=s.getInt32(o+4,true);
+    let name=(common[c]||'').trim();
+    if(!name)name=[second[sn],first[fn]].filter(x=>x&&x.trim()).join(', ');
+    const q=31*id+8;
+    (squads[club]=squads[club]||[]).push({name,
+      cnt:inj.getInt16(q+4,true),
+      cond:Math.min(100,inj.getUint16(q,true)*inj.getUint16(q+2,true)/1e6),
+      injured:inj.getInt16(q+6,true)>=0,
+      morale:pb[pl*70+69],
+      unhappy:unhappy[id]||0});
+  }
+  return {clubs,squads,mine,date};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let save;
+const el=(t,text,parent)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;parent&&parent.appendChild(e);return e};
+const label=m=>m<4?'Very Low':m<8?'Low':m<12?'Ok':m<15?'Good':m<18?'Very Good':'Superb';
+function group(title,color,list,value,note){
+  const s=el('section',null,$('out'));if(list.length)s.style.setProperty('--c',`var(--${color})`);
+  el('h2',`${title}: ${list.length||'nobody'}`,s);
+  if(note&&list.length)el('p',note,s);
+  const ul=el('ul',null,s);
+  for(const r of list){const li=el('li',null,ul);el('span',r.name,li);el('b',value(r),li)}
+}
+function show(){
+  const out=$('out');out.textContent='';
+  const rows=[...(save.squads[$('club').value]||[])];
+  el('p',`${save.clubs[$('club').value]}, game date ${save.date||'unknown'}, ${rows.length} players`,out);
+  const lo=Math.min(-1000,...rows.map(r=>r.cnt)),hi=Math.max(1200,...rows.map(r=>r.cnt)),x=v=>2+96*(v-lo)/(hi-lo)+'%';
+  const strip=el('div',null,out);strip.className='strip';strip.title='Fatigue counter of every player';
+  for(const [v,c] of [[-750,'blu'],[1000,'red']]){const u=el('u',v,strip);u.style.left=x(v);u.style.color=`var(--${c})`}
+  rows.forEach((r,i)=>{const d=el('i',null,strip);d.style.left=x(r.cnt);d.style.bottom=(i%4)*9+2+'px';d.title=r.name+' '+r.cnt});
+  const by=(f,k,dir=1)=>rows.filter(f).sort((a,b)=>dir*(a[k]-b[k]));
+  const cnt=r=>r.cnt;
+  group('Needs a rest (over 1000)','red',by(r=>r.cnt>1000,'cnt',-1),cnt,'An assistant on holiday leaves these out.');
+  group('Close to needing a rest (900 to 1000)','amb',by(r=>r.cnt>=900&&r.cnt<=1000,'cnt',-1),cnt);
+  group('Lacks match practice (under -750)','blu',by(r=>r.cnt<-750,'cnt'),cnt);
+  group('Close to lacking practice (-750 to -650)','amb',by(r=>r.cnt>=-750&&r.cnt<=-650,'cnt'),cnt);
+  group('Unhappiness','red',by(r=>r.unhappy>0,'unhappy',-1),r=>`-${r.unhappy} CA`,'Taken off Current Ability in every match.');
+  group('Condition below 100%','amb',by(r=>r.cond<100,'cond'),r=>r.cond.toFixed(1)+'%');
+  group('Morale below 10','red',by(r=>r.morale<10,'morale'),r=>`${r.morale} ${label(r.morale)}`);
+  group('Injured','red',by(r=>r.injured,'cnt',-1),()=>'injured');
+  const s=el('section',null,out),d=el('details',null,s);el('summary','Full table',d);
+  const w=el('div',null,d);w.className='wide';const t=el('table',null,w);
+  const tr=(cells,tag)=>{const row=el('tr',null,t);cells.forEach(c=>el(tag,c,row))};
+  tr(['Player','Fatigue','Cond %','Morale','Unhappy'],'th');
+  rows.sort((a,b)=>b.cnt-a.cnt).forEach(r=>tr([r.name,r.cnt,r.cond.toFixed(1),r.morale,r.unhappy],'td'));
+}
+$('f').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  $('club').hidden=true;$('out').textContent='Reading…';
+  try{
+    save=await readSave(file);
+    const sel=$('club');sel.textContent='';
+    Object.keys(save.squads).sort((a,b)=>save.clubs[a].localeCompare(save.clubs[b]))
+      .forEach(id=>{el('option',save.clubs[id],sel).value=id});
+    if(save.squads[save.mine])sel.value=save.mine;
+    sel.hidden=false;show();
+  }catch(err){
+    $('out').textContent='This file could not be read. Choose an unzipped CM 01/02 .sav file. ('+err.message+')';
+  }
+  e.target.value='';
+};
+$('club').onchange=show;
+</script>
+</body>
+</html>
