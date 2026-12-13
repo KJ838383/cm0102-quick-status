@@ -2,7 +2,7 @@
 
 Two small browser tools for Championship Manager 01/02. Both run entirely in your browser: the files you pick are only read and never uploaded anywhere.
 
-- **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your squad or any other club's.
+- **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
 
 ## Squad quick status
@@ -23,7 +23,7 @@ A large save can take a while to load. Give it a moment.
 
 ### What it shows
 
-Your club opens first. The **Other clubs** tab shows any other squad - type part of a club name to find it. Short lists first, a full table at the bottom:
+Your club opens first. If the save has several human managers, the tab is called **Your clubs** and lists every club managed by a human, so you can switch between them. The page finds them on its own, also in saves where the game does not say who the manager is (a new game, a game with several managers). The **Other clubs** tab shows the squad of any club run by the AI - type part of a club name to find it. Short lists first, a full table at the bottom:
 
 - **Needs a rest** - hidden season-fatigue counter above 1000, and who is close (900-1000). The game never shows this number.
 - **Lacking match practice** - counter below -750, and who is close (-750 to -650). A strip shows where every player's counter sits, with marks at -750 and 1000.
