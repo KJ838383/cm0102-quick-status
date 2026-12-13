@@ -69,12 +69,27 @@ async function readSave(file){
   const cb=await need('club.dat'), clubs=[];
   for(let o=0;o+581<=cb.length;o+=581)clubs.push(str(cb,o+4,51));
   const sb=await need('staff.dat'), s=view(sb), pb=await need('player.dat'), ib=await need('injury.dat'), inj=view(ib);
-  const gb=await block('general.dat'), unhappy={};let date='';
+  const gb=await block('general.dat'), unhappy={};let date='',today=null;
   if(gb){const g=view(gb),day=g.getInt16(3944,true),year=g.getInt16(3946,true);
     date=new Date(Date.UTC(year,0,1+day)).toISOString().slice(0,10);
+    today=[year,day];
     const c=g.getInt32(4003,true);for(let i=0;i<c;i++)unhappy[i]=gb[4007+79*i+10]}
   const fog=await block('fog.dat'), manager=fog&&fog.length>=9?view(fog).getInt32(5,true):-1;
   const squads={};let mine=-1;
+  // Playing with an injury that has not fully healed: the game shows 90% condition at most.
+  // Injury records (48 bytes) follow the 31-byte table of all people and a 4-byte count.
+  const people=Math.floor(sb.length/110);
+  const recovering=id=>{
+    if(!today||id>=people||31*people+4>ib.length)return false;
+    const idx=inj.getInt32(31*id+14,true), r=31*people+4+48*idx;
+    if(idx<0||r+48>ib.length)return false;
+    let [y1,d1]=today, y0=inj.getInt16(r+34,true), d0=inj.getInt16(r+32,true);
+    if(y0>y1||(y0===y1&&d0>d1))[y1,d1,y0,d0]=[y0,d0,y1,d1];
+    let years=y1-y0, days=d1-d0;
+    if(days<0){days+=(y1%4===0&&(y1%100!==0||y1%400===0))?366:365;years--}
+    const since=365*years+days;
+    return since>=inj.getInt16(r+42,true)&&since<inj.getInt16(r+40,true);
+  };
   for(let o=0;o+110<=sb.length;o+=110){
     const id=s.getInt32(o,true), club=s.getInt32(o+57,true), pl=s.getInt32(o+97,true);
     if(id===manager&&club>=0&&club<clubs.length)mine=club;
@@ -85,7 +100,7 @@ async function readSave(file){
     const q=31*id+8;
     (squads[club]=squads[club]||[]).push({name,
       cnt:inj.getInt16(q+4,true),
-      cond:Math.min(100,inj.getUint16(q,true)*inj.getUint16(q+2,true)/1e6),
+      cond:Math.min(recovering(id)?90:100,inj.getUint16(q,true)*inj.getUint16(q+2,true)/1e6),
       injured:inj.getInt16(q+6,true)>=0,
       morale:pb[pl*70+69],
       unhappy:unhappy[id]||0});
