@@ -31,10 +31,11 @@ li b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--c,var(--in
 .strip i{position:absolute;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--go);opacity:.75}
 .strip u{position:absolute;top:0;bottom:0;border-left:2px dashed;text-decoration:none;font-size:.75rem;padding-left:3px}
 .wide{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font:400 .9rem/1.35 'Barlow Semi Condensed','Roboto Condensed','Arial Narrow',sans-serif-condensed,sans-serif;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font:400 .9rem/1.35 'Barlow Semi Condensed','Roboto Condensed','Arial Narrow',sans-serif-condensed,sans-serif;font-variant-numeric:tabular-nums}
 th,td{padding:5px 2px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal;min-width:5.5em;padding-right:4px;position:sticky;left:0;background:var(--card)}
+th:first-child,td:first-child{text-align:left;white-space:normal;overflow-wrap:break-word;padding-right:4px;position:sticky;left:0;background:var(--card)}
 th{font-size:.82em}
+th:nth-child(2){width:50px}th:nth-child(3),th:nth-child(4){width:40px}th:nth-child(5){width:44px}th:nth-child(6),th:nth-child(7){width:30px}
 section.full{padding-left:5px;padding-right:5px}
 section.full p{font-size:.85rem}
 summary{cursor:pointer;font-weight:600}
