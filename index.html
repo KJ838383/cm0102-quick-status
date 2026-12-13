@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CM0102 Squad Quick Status</title>
-<meta name="claude:search" content="A tool for Championship Manager 01/02 players. You open a .sav file and it shows who needs a rest, who lacks match practice, plus condition, morale, unhappiness and injuries. The file is read on your device only.">
+<meta name="claude:search" content="A tool for Championship Manager 01/02 players. You open a .sav file and it shows who needs a rest, who lacks match practice, plus condition split into freshness and fitness, morale, unhappiness and injuries. The file is read on your device only.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef2f0;--card:#fff;--ink:#14231c;--mute:#586a60;--line:#d3ddd7;--go:#1f6f4a;--on:#fff;--red:#b3261e;--amb:#8f5b00;--blu:#1d5c99;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -45,7 +45,7 @@ summary{cursor:pointer;font-weight:600}
 <body>
 <main>
 <h1>Squad quick status</h1>
-<p>Open a CM 01/02 save to see who needs a rest and who needs a game. The save stays on your device and is only read.</p>
+<p>Open a CM 01/02 save to see who needs a rest and who needs a game. Pick an unzipped .sav file; it stays on your device and is only read.</p>
 <input type="file" id="f" accept=".sav,application/octet-stream"><label class="pick" for="f">Choose a .sav file</label>
 <select id="club" hidden aria-label="Club"></select>
 <div id="out" aria-live="polite"></div>
@@ -121,43 +121,47 @@ const $=id=>document.getElementById(id);
 let save;
 const el=(t,text,parent)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;parent&&parent.appendChild(e);return e};
 const label=m=>m<4?'Very Low':m<8?'Low':m<12?'Ok':m<15?'Good':m<18?'Very Good':'Superb';
+let empty=[];
 function group(title,color,list,value,note,detail){
-  const s=el('section',null,$('out'));if(list.length)s.style.setProperty('--c',`var(--${color})`);
-  el('h2',`${title}: ${list.length||'nobody'}`,s);
-  if(note&&list.length)el('p',note,s);
+  if(!list.length){empty.push(title);return}
+  const s=el('section',null,$('out'));s.style.setProperty('--c',`var(--${color})`);
+  el('h2',`${title}: ${list.length}`,s);
+  if(note)el('p',note,s);
   const ul=el('ul',null,s);
   for(const r of list){const li=el('li',null,ul);el('span',r.name,li);el('b',value(r),li);const t=detail&&detail(r);if(t)el('small',t,li)}
 }
 function show(){
-  const out=$('out');out.textContent='';
+  const out=$('out');out.textContent='';empty=[];
   const rows=[...(save.squads[$('club').value]||[])];
   el('p',`${save.clubs[$('club').value]}, game date ${save.date||'unknown'}, ${rows.length} players`,out);
   const lo=Math.min(-1000,...rows.map(r=>r.cnt)),hi=Math.max(1200,...rows.map(r=>r.cnt)),x=v=>2+96*(v-lo)/(hi-lo)+'%';
   const strip=el('div',null,out);strip.className='strip';strip.title='Fatigue counter of every player';
+  el('p','Each dot is a player’s fatigue counter: left lacks match practice, right needs a rest.',out);
   for(const [v,c] of [[-750,'blu'],[1000,'red']]){const u=el('u',v,strip);u.style.left=x(v);u.style.color=`var(--${c})`}
   rows.forEach((r,i)=>{const d=el('i',null,strip);d.style.left=x(r.cnt);d.style.bottom=(i%4)*9+2+'px';d.title=r.name+' '+r.cnt});
   const by=(f,k,dir=1)=>rows.filter(f).sort((a,b)=>dir*(a[k]-b[k]));
   const cnt=r=>r.cnt;
-  group('Needs a rest (over 1000)','red',by(r=>r.cnt>1000,'cnt',-1),cnt,'An assistant on holiday leaves these out.');
+  group('Needs a rest (over 1000)','red',by(r=>r.cnt>1000,'cnt',-1),cnt,'An assistant on holiday tends to leave these out.');
   group('Close to needing a rest (900 to 1000)','amb',by(r=>r.cnt>=900&&r.cnt<=1000,'cnt',-1),cnt);
   group('Lacks match practice (under -750)','blu',by(r=>r.cnt<-750,'cnt'),cnt);
   group('Close to lacking practice (-750 to -650)','amb',by(r=>r.cnt>=-750&&r.cnt<=-650,'cnt'),cnt);
   group('Unhappiness','red',by(r=>r.unhappy>0,'unhappy',-1),r=>`-${r.unhappy} CA`,'Taken off Current Ability in every match.');
   group('Condition below 100%','amb',by(r=>r.cond<99.95,'cond'),r=>r.cond.toFixed(1)+'%','Condition = freshness × fitness. Freshness is match tiredness, fitness is training load and injury damage.',
-    r=>`freshness ${r.fresh.toFixed(1)}% · fitness ${r.fit.toFixed(1)}%`+(r.state===1?' · capped at 90%, injury not fully healed':''));
+    r=>`freshness ${r.fresh.toFixed(1)}% · fitness ${r.fit.toFixed(1)}%`+(r.state===1?' · capped at 90%':''));
   group('Morale below 10','red',by(r=>r.morale<10,'morale'),r=>`${r.morale} ${label(r.morale)}`);
   group('Injuries','red',by(r=>r.state>0,'cnt',-1),r=>r.state===2?'out':'can play',null,
     r=>r.state===1?'Not fully healed: condition shows 90% at most.':'');
+  if(empty.length)el('p','Nobody in: '+empty.map(x=>x.replace(/ \(.*\)/,'')).join(', ')+'.',out);
   const s=el('section',null,out),d=el('details',null,s);s.className='full';el('summary','Full table',d);
   const w=el('div',null,d);w.className='wide';const t=el('table',null,w);
   const tr=(cells,tag)=>{const row=el('tr',null,t);cells.forEach(c=>el(tag,c,row))};
   tr(['Player','Fatigue','Fresh','Fit','Cond','Mor','Unh'],'th');
-  rows.sort((a,b)=>b.cnt-a.cnt).forEach(r=>tr([r.name,r.cnt,r.fresh.toFixed(1),r.fit.toFixed(1),r.cond.toFixed(1)+(r.state===1?'*':''),r.morale,r.unhappy],'td'));
-  el('p','Fresh, Fit and Cond are %: Cond = Fresh × Fit. Mor is morale, Unh is unhappiness (CA lost per match).'+(rows.some(r=>r.state===1)?' * Not fully healed: the game shows 90% at most.':''),d);
+  rows.sort((a,b)=>b.cnt-a.cnt).forEach(r=>tr([r.name,r.cnt,r.fresh.toFixed(1),r.fit.toFixed(1),r.cond.toFixed(1)+(r.state===1?'*':''),r.morale,r.unhappy?'-'+r.unhappy:0],'td'));
+  el('p','Fatigue is the hidden season-fatigue counter. Fresh, Fit and Cond are %: Cond = Fresh × Fit. Mor is morale, Unh is unhappiness (CA lost per match).'+(rows.some(r=>r.state===1)?' * Not fully healed: the game shows 90% at most.':''),d);
 }
 $('f').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
-  $('club').hidden=true;$('out').textContent='Reading…';
+  $('club').hidden=true;$('out').textContent='Reading… a large save can take a few seconds.';
   try{
     save=await readSave(file);
     const sel=$('club');sel.textContent='';
