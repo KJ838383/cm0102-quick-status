@@ -2,7 +2,7 @@
 
 Two small browser tools for Championship Manager 01/02. Both run entirely in your browser: the files you pick are only read and never uploaded anywhere.
 
-- **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured.
+- **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your squad or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
 
 ## Squad quick status
@@ -23,16 +23,18 @@ A large save can take a while to load. Give it a moment.
 
 ### What it shows
 
-For your club, short lists first, a full table at the bottom:
+Your club opens first. The **Other clubs** tab shows any other squad - type part of a club name to find it. Short lists first, a full table at the bottom:
 
 - **Needs a rest** - hidden season-fatigue counter above 1000, and who is close (900-1000). The game never shows this number.
 - **Lacking match practice** - counter below -750, and who is close (-750 to -650). A strip shows where every player's counter sits, with marks at -750 and 1000.
-- **Unhappy** - the number of CA points each unhappy player loses in every match (the counter is taken off his Current Ability 1:1).
-- **Condition below 100%**, split into **freshness x fitness**. Freshness is match tiredness, which a substitution between 55' and 65' repairs. Fitness is training load, which it does not. A player who has not fully recovered from an injury is marked with a star: the game shows 90% at most for him.
-- **Morale below 10**.
+- **Unhappy** - the number of CA points each unhappy player loses in every match (the counter is taken off his Current Ability 1:1). High numbers at the start of a new game are normal; they usually drop during the season.
+- **Condition below 100%**, split into **freshness x fitness**. Freshness is match tiredness, which a substitution between 55' and 65' repairs. Fitness is training load, which it does not. A player who has not fully recovered from an injury is marked ("capped at 90%" in the list, a star in the full table): the game shows 90% at most for him.
+- **Morale below 10** - 10 is the neutral point. Below it a player performs a bit under his Current Ability, is more likely to have an off day, and his unhappiness fades more slowly.
 - **Injuries** - out / can play.
 
 Groups with nobody in them are collapsed into one "Nobody in" line.
+
+For other clubs the save may hold values from a few days earlier, so the game screen can differ.
 
 ### Background
 
@@ -83,7 +85,7 @@ The page checks the bytes at every place it changes. If your exe is a different 
 
 ## Feedback
 
-Welcome, preferably in the forum threads: [Squad quick status](https://champman0102.co.uk/viewtopic.php?t=11197) and [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
+Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status) and [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
 
 ## Technical
 

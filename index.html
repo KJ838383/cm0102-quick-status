@@ -23,7 +23,13 @@ h2{font-size:1.2rem;margin-bottom:4px}
 p{margin:8px 0;color:var(--mute)}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 .pick{display:block;text-align:center;background:var(--go);color:var(--on);font-weight:600;padding:14px;border-radius:8px;margin:16px 0;cursor:pointer}
-input:focus-visible+.pick,select:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+input:focus-visible+.pick,select:focus-visible,summary:focus-visible,button:focus-visible,input[type=search]:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;margin:0 0 10px}
+.tabs button{flex:1;font:inherit;font-weight:600;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--go);color:var(--on);border-color:var(--go)}
+.tabs button:disabled{opacity:.5;cursor:default}
+input[type=search]{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px}
 select{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 section{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:12px;border-left:5px solid var(--c,var(--line))}
 ul{list-style:none;margin:0;padding:0}
@@ -51,6 +57,8 @@ summary{cursor:pointer;font-weight:600}
 <p>Open a CM 01/02 save to see who needs a rest and who needs a game. Pick an unzipped .sav file; it stays on your device and is only read.</p>
 <p class="about">Shows where each player's hidden season-fatigue counter sits, who is unhappy (CA lost in every match), condition split into freshness &times; fitness, morale and injuries.</p>
 <input type="file" id="f" accept=".sav,application/octet-stream"><label class="pick" for="f">Choose a .sav file</label>
+<div id="tabs" class="tabs" role="group" aria-label="Which club" hidden><button type="button" id="tMine" aria-pressed="false">Your club</button><button type="button" id="tOther" aria-pressed="false">Other clubs</button></div>
+<input type="search" id="find" placeholder="Type part of a club name" aria-label="Find a club" autocomplete="off" hidden>
 <select id="club" hidden aria-label="Club"></select>
 <div id="out" aria-live="polite"></div>
 <p class="about links"><a href="https://champman0102.co.uk/viewtopic.php?t=11197">Forum thread</a> &middot; <a href="https://github.com/KJ838383/cm0102-quick-status">Source code</a></p>
@@ -118,6 +126,8 @@ async function readSave(file){
       morale:pb[pl*70+69],
       unhappy:unhappy[id]||0});
   }
+  // Fresh game: fog.dat has no manager id. The human manager is then one of the last staff records (not a player, has a club).
+  if(mine<0)for(let k=people-1;k>=Math.max(0,people-3);k--){const o=110*k,club=s.getInt32(o+57,true),pl=s.getInt32(o+97,true);if(club>=0&&club<clubs.length&&pl<0){mine=club;break}}
   return {clubs,squads,mine,date};
 }
 </script>
@@ -137,8 +147,9 @@ function group(title,color,list,value,note,detail){
 }
 function show(){
   const out=$('out');out.textContent='';empty=[];
-  const rows=[...(save.squads[$('club').value]||[])];
-  el('p',`${save.clubs[$('club').value]}, game date ${save.date||'unknown'}, ${rows.length} players`,out);
+  const id=cur();if(!save.clubs[id]){out.textContent='No club selected.';return}
+  const rows=[...(save.squads[id]||[])];
+  el('p',`${save.clubs[id]}, game date ${save.date||'unknown'}, ${rows.length} players`,out);
   const lo=Math.min(-1000,...rows.map(r=>r.cnt)),hi=Math.max(1200,...rows.map(r=>r.cnt)),x=v=>2+96*(v-lo)/(hi-lo)+'%';
   const strip=el('div',null,out);strip.className='strip';strip.title='Fatigue counter of every player';
   el('p','Each dot is a player’s fatigue counter: left lacks match practice, right needs a rest.',out);
@@ -153,7 +164,7 @@ function show(){
   group('Unhappiness','red',by(r=>r.unhappy>0,'unhappy',-1),r=>`-${r.unhappy} CA`,'Taken off Current Ability in every match.');
   group('Condition below 100%','amb',by(r=>r.cond<99.95,'cond'),r=>r.cond.toFixed(1)+'%','Condition = freshness × fitness. Freshness is match tiredness, fitness is training load and injury damage.',
     r=>`freshness ${r.fresh.toFixed(1)}% · fitness ${r.fit.toFixed(1)}%`+(r.state===1?' · capped at 90%':''));
-  group('Morale below 10','red',by(r=>r.morale<10,'morale'),r=>`${r.morale} ${label(r.morale)}`);
+  group('Morale below 10','red',by(r=>r.morale<10,'morale'),r=>`${r.morale} ${label(r.morale)}`,'10 is neutral. Lower means a bit less ability in matches, more off days and unhappiness that fades more slowly.');
   group('Injuries','red',by(r=>r.state>0,'cnt',-1),r=>r.state===2?'out':'can play',null,
     r=>r.state===1?'Not fully healed: condition shows 90% at most.':'');
   if(empty.length)el('p','Nobody in: '+empty.map(x=>x.replace(/ \(.*\)/,'')).join(', ')+'.',out);
@@ -166,20 +177,41 @@ function show(){
 }
 $('f').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
-  $('club').hidden=true;$('out').textContent='Reading… a large save can take a few seconds.';
+  $('tabs').hidden=$('find').hidden=$('club').hidden=true;$('out').textContent='Reading… a large save can take a few seconds.';
   try{
     save=await readSave(file);
-    const sel=$('club');sel.textContent='';
-    Object.keys(save.squads).sort((a,b)=>save.clubs[a].localeCompare(save.clubs[b]))
-      .forEach(id=>{el('option',save.clubs[id],sel).value=id});
-    if(save.squads[save.mine])sel.value=save.mine;
-    sel.hidden=false;show();
+    save.order=Object.keys(save.squads).sort((a,b)=>save.clubs[a].localeCompare(save.clubs[b]));
+    const known=!!save.squads[save.mine];
+    $('find').value='';fill('');
+    $('tMine').disabled=!known;$('tabs').hidden=false;
+    setMode(known?'mine':'other');
   }catch(err){
     $('out').textContent='This file could not be read. Choose an unzipped CM 01/02 .sav file. ('+err.message+')';
   }
   e.target.value='';
 };
 $('club').onchange=show;
+let mode='other';
+const cur=()=>mode==='mine'?String(save&&save.mine):$('club').value;
+function fill(q){
+  const sel=$('club'),k=q.trim().toLowerCase();
+  // Your own club has its own tab. Names starting with the text come first, then words starting with it.
+  const rank=id=>{const n=save.clubs[id].toLowerCase();return !k||n.startsWith(k)?0:n.split(/[\s.()'\/-]+/).some(w=>w.startsWith(k))?1:2};
+  const ids=save.order.filter(id=>id!==String(save.mine)&&(!k||save.clubs[id].toLowerCase().includes(k))).sort((a,b)=>rank(a)-rank(b));
+  sel.textContent='';ids.forEach(id=>{el('option',save.clubs[id],sel).value=id});
+  return ids.length;
+}
+function setMode(m){
+  if(!save)return;
+  mode=m;
+  $('tMine').setAttribute('aria-pressed',m==='mine');$('tOther').setAttribute('aria-pressed',m==='other');
+  $('find').hidden=m==='mine';$('club').hidden=m==='mine';
+  if(m==='other'&&!$('club').options.length){$('find').value='';fill('')}
+  show();
+}
+$('tMine').onclick=()=>setMode('mine');
+$('tOther').onclick=()=>setMode('other');
+$('find').oninput=()=>{if(fill($('find').value))show();else $('out').textContent='No club matches.'};
 </script>
 </body>
 </html>
