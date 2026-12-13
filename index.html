@@ -14,6 +14,9 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+.about{color:var(--mute);font-size:14px}
+.about a{color:var(--blu)}
+.links{margin-top:28px;text-align:center}
 h1,h2{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;margin:0}
 h1{font-size:2rem;line-height:1.1}
 h2{font-size:1.2rem;margin-bottom:4px}
@@ -46,9 +49,11 @@ summary{cursor:pointer;font-weight:600}
 <main>
 <h1>Squad quick status</h1>
 <p>Open a CM 01/02 save to see who needs a rest and who needs a game. Pick an unzipped .sav file; it stays on your device and is only read.</p>
+<p class="about">Shows where each player's hidden season-fatigue counter sits, who is unhappy (CA lost in every match), condition split into freshness &times; fitness, morale and injuries.</p>
 <input type="file" id="f" accept=".sav,application/octet-stream"><label class="pick" for="f">Choose a .sav file</label>
 <select id="club" hidden aria-label="Club"></select>
 <div id="out" aria-live="polite"></div>
+<p class="about links"><a href="https://champman0102.co.uk/viewtopic.php?t=11197">Forum thread</a> &middot; <a href="https://github.com/KJ838383/cm0102-quick-status">Source code</a></p>
 </main>
 <script id="core">
 async function readSave(file){
