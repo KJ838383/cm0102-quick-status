@@ -2,7 +2,7 @@
 
 Two small browser tools and a tactic for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
 
-- **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
+- **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
 - **[Husaria Ambush](#husaria-ambush-tactic)** - a 4-3-3 tactic, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Husaria%20Ambush.tct)).
 
@@ -10,7 +10,7 @@ Two small browser tools and a tactic for Championship Manager 01/02. The tools r
 
 A one-page tool for Championship Manager 01/02. Open a save, see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured. Made to be read on a phone.
 
-**Open it:** https://kj838383.github.io/cm0102-quick-status/
+**Open it:** https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html
 
 ### How to use
 
@@ -117,4 +117,4 @@ For Husaria Ambush: your club and league, your exe or patch, the final table (po
 
 ## Technical
 
-Two static HTML files, `index.html` (Squad quick status) and `cm0102_physio_patcher.html`, no dependencies, no server. Both run entirely in the browser.
+Two static HTML files, `squad_quick_status.html` (Squad quick status) and `cm0102_physio_patcher.html`, no dependencies, no server. Both run entirely in the browser.
