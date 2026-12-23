@@ -10,7 +10,7 @@ Two small browser tools and a tactic for Championship Manager 01/02. The tools r
 
 A one-page tool for Championship Manager 01/02. Open a save, see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured. Made to be read on a phone.
 
-**Open it:** https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html
+**Open it:** <https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html>
 
 ### How to use
 
@@ -48,7 +48,7 @@ Everything is read straight from the save file, using values found by reading th
 
 In CM 01/02 almost every physio shows Physiotherapy 20, whatever his Current Ability. This page patches your own `cm0102.exe` (patch 3.9.68) so that physio quality depends on Current Ability instead.
 
-**Open it:** https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html
+**Open it:** <https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html>
 
 1. Open the link above.
 2. Pick your own `cm0102.exe`.
