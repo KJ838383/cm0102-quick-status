@@ -1,9 +1,10 @@
 # CM 01/02 tools
 
-Two small browser tools for Championship Manager 01/02. Both run entirely in your browser: the files you pick are only read and never uploaded anywhere.
+Two small browser tools and a tactic for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
 
 - **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
+- **[Husaria Ambush](#husaria-ambush-tactic)** - a 4-3-3 tactic, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Husaria%20Ambush.tct)).
 
 ## Squad quick status
 
@@ -83,9 +84,36 @@ The second option, **Injury length only**, changes only how long injuries last; 
 
 The page checks the bytes at every place it changes. If your exe is a different version (`cm0102_GDI.exe` is not supported), nothing is changed.
 
+## Husaria Ambush (tactic)
+
+A 4-3-3 built from scratch. Every position, with and without the ball, was drawn on an empty pitch, based on what I know about the match engine.
+
+**Download:** [Husaria Ambush.tct](https://kj838383.github.io/cm0102-quick-status/Husaria%20Ambush.tct)
+
+1. Copy the file to the `Tactics` folder of your game.
+2. Load it on the tactics screen and pick your team. Everything is set in the file.
+3. Play the matches yourself if you can. On holiday your assistant changes mentality, counter attack and forward runs during the match, so you don't see the tactic as it is.
+
+### How it plays
+
+- Four at the back, three central midfielders, three strikers. No wingers, no arrows.
+- When you attack through the middle, FCL and FCR pull wide and the FC stays in front of goal. He gets more chances than anyone, so put your best finisher there, ideally one who can head the ball.
+- MCL and MCR run into the box, the MC stays behind them and holds the middle.
+- DL and DR hold back while you build up through the middle and join in on the wings and near the box.
+- Near your own goal everyone defends, strikers too.
+- On their goal kicks the strikers stand together in the middle, right in the path of the ball. Some of the goals come from the [goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207) in the game. Every tactic gets a few of those, this one is built to get more.
+
+It should work in any league and with any club, big or small. If it doesn't work with yours, that's exactly what I want to hear.
+
+### Why the name?
+
+The husaria were Polish heavy cavalry, the ones with wings on their backs. At Kircholm in 1605 a small Polish-Lithuanian army faked a retreat, waited for a force three times its size to open up, and hit it once. This tactic does the same: it waits for a loose ball and strikes at once.
+
 ## Feedback
 
 Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status) and [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
+
+For Husaria Ambush: your club and league, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
 
 ## Technical
 
