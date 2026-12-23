@@ -100,7 +100,7 @@ A 4-3-3 built from scratch. Every position, with and without the ball, was drawn
 - When you attack through the middle, FCL and FCR pull wide and the FC stays in front of goal. He gets more chances than anyone, so put your best finisher there, ideally one who can head the ball.
 - MCL and MCR run into the box, the MC stays behind them and holds the middle.
 - DL and DR hold back while you build up through the middle and join in on the wings and near the box.
-- Near your own goal everyone defends, strikers too.
+- When the ball is near your own goal, the whole team drops back. FCL and FCR defend too, only the FC stays a little higher, ready to break.
 - On their goal kicks the strikers stand together in the middle, right in the path of the ball. Some of the goals come from the [goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207) in the game. Every tactic gets a few of those and this one is built to get more, but it isn't the main weapon. Most of its goals have nothing to do with it: the whole tactic is built to work in every match, home or away, against any opponent.
 
 It should work in any league and with any club, big or small. If it doesn't work with yours, that's exactly what I want to hear, best in the [forum thread](https://champman0102.co.uk/viewtopic.php?t=11259).
