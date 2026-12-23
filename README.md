@@ -101,9 +101,9 @@ A 4-3-3 built from scratch. Every position, with and without the ball, was drawn
 - MCL and MCR run into the box, the MC stays behind them and holds the middle.
 - DL and DR hold back while you build up through the middle and join in on the wings and near the box.
 - Near your own goal everyone defends, strikers too.
-- On their goal kicks the strikers stand together in the middle, right in the path of the ball. Some of the goals come from the [goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207) in the game. Every tactic gets a few of those, this one is built to get more.
+- On their goal kicks the strikers stand together in the middle, right in the path of the ball. Some of the goals come from the [goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207) in the game. Every tactic gets a few of those and this one is built to get more, but it isn't the main weapon. Most of its goals have nothing to do with it: the whole tactic is built to work in every match, home or away, against any opponent.
 
-It should work in any league and with any club, big or small. If it doesn't work with yours, that's exactly what I want to hear.
+It should work in any league and with any club, big or small. If it doesn't work with yours, that's exactly what I want to hear, best in the [forum thread](https://champman0102.co.uk/viewtopic.php?t=11259).
 
 ### Why the name?
 
@@ -111,7 +111,7 @@ The husaria were Polish heavy cavalry, the ones with wings on their backs. At Ki
 
 ## Feedback
 
-Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status) and [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
+Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status), [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher) and [Husaria Ambush](https://champman0102.co.uk/viewtopic.php?t=11259) (tactic). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
 
 For Husaria Ambush: your club and league, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
 
