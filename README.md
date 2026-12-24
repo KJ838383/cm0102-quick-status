@@ -101,10 +101,10 @@ A 4-3-3 built from scratch. Every position, with and without the ball, was drawn
 - When you attack through the middle, FCL and FCR pull wide and the FC stays in front of goal. He gets more chances than anyone, so put your best finisher there, ideally one who can head the ball.
 - MCL and MCR run into the box, the MC stays behind them and holds the middle.
 - DL and DR hold back while you build up through the middle and join in near the box. When the ball is on a wing in their half, both go forward, the far one too, wide on his own side.
-- When the ball is near your own goal, the whole team drops back. FCL and FCR defend too, only the FC stays a little higher, ready to break.
+- When the opponents have the ball, the back four and the three midfielders do the defending. The three strikers stay up front on the last line, spread across the pitch and ready to break. FCL and FC come back only for corners and free kicks near your goal.
 - On their goal kicks the strikers stand together in the middle, right in the path of the ball. Some of the goals come from the [goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207) in the game. Every tactic gets a few of those and this one is built to get more, but it isn't the main weapon. Most of its goals have nothing to do with it: the whole tactic is built to work in every match, home or away, against any opponent.
 
-It should work in any league and with any club, big or small. If it doesn't work with yours, that's exactly what I want to hear, best in the [forum thread](https://champman0102.co.uk/viewtopic.php?t=11259).
+It should work in any league and with any club, big or small, on the original database and on the newer updates. The updates are harder for every tactic, because far more AI teams use the offside trap there, so expect fewer points. If it doesn't work with yours, that's exactly what I want to hear, best in the [forum thread](https://champman0102.co.uk/viewtopic.php?t=11259).
 
 ### Why the name?
 
@@ -112,7 +112,7 @@ The husaria were Polish heavy cavalry, the ones with wings on their backs. At Ki
 
 ## Husaria Wings (tactic)
 
-Husaria Ambush with an empty SC slot. The positions with and without the ball are the same, but the front three are FL, AMC and FR.
+Husaria Ambush with an empty SC slot: the front three are FL, AMC and FR. With the ball they use the same spots as the strikers in Husaria Ambush. When the ball is near your own goal, the AMC and the FR drop back and defend, only the FL stays a little higher.
 
 **Download:** [Husaria Wings.tct](https://kj838383.github.io/cm0102-quick-status/Husaria%20Wings.tct)
 
@@ -121,7 +121,7 @@ Husaria Ambush with an empty SC slot. The positions with and without the ball ar
 - The FR (arrow to FCR) keeps to the right and comes inside when the ball is on the other wing.
 - Keep these three together. With AML and AMR instead, or with an FCL in place of the AMC, it scores a lot less.
 
-Take this one if your best scorer is a wide forward. If he's a classic central striker, take Husaria Ambush.
+Take this one if your best scorer is a wide forward. If he's a classic central striker, take Husaria Ambush. Without the updates Husaria Ambush is the slightly better one, on the updates they're about level.
 
 ## Feedback
 
