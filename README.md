@@ -1,10 +1,11 @@
 # CM 01/02 tools
 
-Two small browser tools and a tactic for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
+Two small browser tools and two tactics for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
 
 - **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
 - **[Husaria Ambush](#husaria-ambush-tactic)** - a 4-3-3 tactic, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Husaria%20Ambush.tct)).
+- **[Husaria Wings](#husaria-wings-tactic)** - the same tactic without a central striker ([download](https://kj838383.github.io/cm0102-quick-status/Husaria%20Wings.tct)).
 
 ## Squad quick status
 
@@ -99,7 +100,7 @@ A 4-3-3 built from scratch. Every position, with and without the ball, was drawn
 - Four at the back, three central midfielders, three strikers. No wingers, no arrows.
 - When you attack through the middle, FCL and FCR pull wide and the FC stays in front of goal. He gets more chances than anyone, so put your best finisher there, ideally one who can head the ball.
 - MCL and MCR run into the box, the MC stays behind them and holds the middle.
-- DL and DR hold back while you build up through the middle and join in on the wings and near the box.
+- DL and DR hold back while you build up through the middle and join in near the box. When the ball is on a wing in their half, both go forward, the far one too, wide on his own side.
 - When the ball is near your own goal, the whole team drops back. FCL and FCR defend too, only the FC stays a little higher, ready to break.
 - On their goal kicks the strikers stand together in the middle, right in the path of the ball. Some of the goals come from the [goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207) in the game. Every tactic gets a few of those and this one is built to get more, but it isn't the main weapon. Most of its goals have nothing to do with it: the whole tactic is built to work in every match, home or away, against any opponent.
 
@@ -109,11 +110,24 @@ It should work in any league and with any club, big or small. If it doesn't work
 
 The husaria were Polish heavy cavalry, the ones with wings on their backs. At Kircholm in 1605 a small Polish-Lithuanian army faked a retreat, waited for a force three times its size to open up, and hit it once. This tactic does the same: it waits for a loose ball and strikes at once.
 
+## Husaria Wings (tactic)
+
+Husaria Ambush with an empty SC slot. The positions with and without the ball are the same, but the front three are FL, AMC and FR.
+
+**Download:** [Husaria Wings.tct](https://kj838383.github.io/cm0102-quick-status/Husaria%20Wings.tct)
+
+- The FL is the key man. With the ball he comes inside (arrow to FCL) and takes the striker's place in front of goal. Pick a forward who can play both on the left and in the middle.
+- The AMC (no arrow) covers the left side that the FL leaves.
+- The FR (arrow to FCR) keeps to the right and comes inside when the ball is on the other wing.
+- Keep these three together. With AML and AMR instead, or with an FCL in place of the AMC, it scores a lot less.
+
+Take this one if your best scorer is a wide forward. If he's a classic central striker, take Husaria Ambush.
+
 ## Feedback
 
 Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status), [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher) and [Husaria Ambush](https://champman0102.co.uk/viewtopic.php?t=11259) (tactic). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
 
-For Husaria Ambush: your club and league, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
+For the tactics: your club and league, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
 
 ## Technical
 
