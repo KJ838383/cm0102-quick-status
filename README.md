@@ -4,8 +4,8 @@ Two small browser tools and two tactics for Championship Manager 01/02. The tool
 
 - **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
-- **[Husaria Ambush](#husaria-ambush-tactic)** - a 4-3-3 tactic, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Husaria%20Ambush.tct)).
-- **[Husaria Wings](#husaria-wings-tactic)** - the same tactic without a central striker ([download](https://kj838383.github.io/cm0102-quick-status/Husaria%20Wings.tct)).
+- **[Ambush](#ambush-tactic)** - a 4-3-3 tactic, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)).
+- **[Ambush Strikerless](#ambush-strikerless-tactic)** - the same tactic without a central striker ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Strikerless.tct)).
 
 ## Squad quick status
 
@@ -85,11 +85,11 @@ The second option, **Injury length only**, changes only how long injuries last; 
 
 The page checks the bytes at every place it changes. If your exe is a different version (`cm0102_GDI.exe` is not supported), nothing is changed.
 
-## Husaria Ambush (tactic)
+## Ambush (tactic)
 
-A 4-3-3 built from scratch. Every position, with and without the ball, was drawn on an empty pitch, based on what I know about the match engine.
+Formerly Husaria Ambush. A 4-3-3 built from scratch. Every position, with and without the ball, was drawn on an empty pitch, based on what I know about the match engine.
 
-**Download:** [Husaria Ambush.tct](https://kj838383.github.io/cm0102-quick-status/Husaria%20Ambush.tct)
+**Download:** [Ambush.tct](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)
 
 1. Copy the file to the `Tactics` folder of your game.
 2. Load it on the tactics screen and pick your team. Everything is set in the file.
@@ -108,24 +108,24 @@ It should work in any league and with any club, big or small, on the original da
 
 ### Why the name?
 
-The husaria were Polish heavy cavalry, the ones with wings on their backs. At Kircholm in 1605 a small Polish-Lithuanian army faked a retreat, waited for a force three times its size to open up, and hit it once. This tactic does the same: it waits for a loose ball and strikes at once.
+At Kircholm in 1605 a small Polish-Lithuanian army faked a retreat, waited for a force three times its size to open up, and sent in the winged hussars. This tactic does the same: it waits for a loose ball and strikes at once.
 
-## Husaria Wings (tactic)
+## Ambush Strikerless (tactic)
 
-Husaria Ambush without a central striker. The SC slot is empty and the front three are FL, AMC and FR. With the ball they use the same spots as the strikers in Husaria Ambush. When the opponents have the ball, all three stay up front on the last line, a bit closer together than in Husaria Ambush, and the other seven defend.
+Formerly Husaria Wings. This is Ambush without a central striker. The SC slot is empty and the front three are FL, AMC and FR. With the ball they use the same spots as the strikers in Ambush. When the opponents have the ball, all three stay up front on the last line, a bit closer together than in Ambush, and the other seven defend.
 
-**Download:** [Husaria Wings.tct](https://kj838383.github.io/cm0102-quick-status/Husaria%20Wings.tct)
+**Download:** [Ambush Strikerless.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Strikerless.tct)
 
 - The FL is the key man. With the ball he comes inside (arrow to FCL) and takes the striker's place in front of goal. Pick a forward who can play both on the left and in the middle.
 - The AMC (no arrow) covers the left side that the FL leaves.
 - The FR (arrow to FCR) keeps to the right and comes inside when the ball is on the other wing.
 - Keep these three together. With AML and AMR instead, or with an FCL in place of the AMC, it scores a lot less.
 
-Which one should you take? This one if your best scorer is a wide forward, Husaria Ambush if he's a classic central striker. On the original database there's hardly any difference between the two. On the newer updates Husaria Ambush is better, by about 3 points a season.
+Which one should you take? This one if your best scorer is a wide forward, Ambush if he's a classic central striker. On the original database there's hardly any difference between the two. On the newer updates Ambush is better, by about 3 points a season.
 
 ## Feedback
 
-Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status), [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher) and [Husaria Ambush](https://champman0102.co.uk/viewtopic.php?t=11259) (tactic). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
+Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status), [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher) and [Ambush](https://champman0102.co.uk/viewtopic.php?t=11259) (tactic). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
 
 For the tactics: your club and league, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
 
