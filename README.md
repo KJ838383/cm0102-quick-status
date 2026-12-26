@@ -92,6 +92,8 @@ Formerly Husaria Ambush. A 4-3-3 built from scratch. Every position, with and wi
 
 **Download:** [Ambush.tct](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)
 
+Playing on one of the data updates? Take [Ambush Anywhere](https://kj838383.github.io/cm0102-quick-status/Ambush%20Anywhere.tct). It works everywhere, except in Serie A on the update ;)
+
 1. Copy the file to the `Tactics` folder of your game.
 2. Load it on the tactics screen and pick your team. Everything is set in the file.
 3. Play the matches yourself if you can. On holiday your assistant changes mentality, counter attack and forward runs during the match, so you don't see the tactic as it is.
@@ -109,7 +111,7 @@ It should work in any league and with any club, big or small, on the original da
 
 ### Why the name?
 
-At Kircholm in 1605 a small Polish-Lithuanian army faked a retreat, waited for a force three times its size to open up, and sent in the winged hussars. This tactic does the same: it waits for a loose ball and strikes at once.
+A good ambush looks like nothing at all until it's too late. On paper this is just another 4-3-3, and that's exactly what they should think ;)
 
 ## Ambush Strikerless (tactic)
 
