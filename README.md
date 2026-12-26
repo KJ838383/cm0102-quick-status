@@ -130,7 +130,7 @@ On paper it looks just like Ambush: the same formation and nearly the same posit
 
 **Download:** [Ambush Anywhere.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Anywhere.tct)
 
-- **Original database:** the same as Ambush: about 83 points out of 90 against AI teams, on average for a strong, a mid-table and a weak club.
+- **Original database:** the same as Ambush: about 2.75 points a match, on average for a strong, a mid-table and a weak club.
 - **October 2026 update:** about a point a season more than Ambush.
 - **Serie A on that update:** the one exception to "anywhere". Don't use any version of Ambush there, but I'll find a way to crack that one too ;)
 
