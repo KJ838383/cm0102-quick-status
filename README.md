@@ -6,6 +6,7 @@ Two small browser tools and two tactics for Championship Manager 01/02. The tool
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
 - **[Ambush](#ambush-tactic)** - a 4-3-3 tactic, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)).
 - **[Ambush Strikerless](#ambush-strikerless-tactic)** - the same tactic without a central striker ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Strikerless.tct)).
+- **[Ambush Anywhere](#ambush-anywhere-tactic)** - Ambush with different player instructions, for the original database and the data updates ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Anywhere.tct)).
 
 ## Squad quick status
 
@@ -122,6 +123,18 @@ Formerly Husaria Wings. This is Ambush without a central striker. The SC slot is
 - Keep these three together. With AML and AMR instead, or with an FCL in place of the AMC, it scores a lot less.
 
 Which one should you take? This one if your best scorer is a wide forward, Ambush if he's a classic central striker. On the original database there's hardly any difference between the two. On the newer updates Ambush is better, by about 3 points a season.
+
+## Ambush Anywhere (tactic)
+
+On paper it looks just like Ambush: the same formation and nearly the same positions. What's different is who makes the runs. Only the MC and the SC go forward. The wide forwards stay wide and look for them with through balls. The three midfielders run with the ball when they have space, and they drop a bit deeper while the opponents are building up from the back.
+
+**Download:** [Ambush Anywhere.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Anywhere.tct)
+
+- **Original database:** the same as Ambush, about 83 points in 30 matches against AI teams.
+- **October 2026 update:** about a point a season more than Ambush.
+- **Serie A on that update:** the one exception to "anywhere" ;) About 64 points, the same as Ambush.
+
+Which one should you take? On the original database Ambush if you want your SC to be the star, because here the MC arrives in the box as well. On the data updates this one.
 
 ## Feedback
 
