@@ -126,13 +126,13 @@ Which one should you take? This one if your best scorer is a wide forward, Ambus
 
 ## Ambush Anywhere (tactic)
 
-On paper it looks just like Ambush: the same formation and nearly the same positions. What's different is who makes the runs. Only the MC and the SC go forward. The wide forwards stay wide and look for them with through balls. The three midfielders run with the ball when they have space, and they drop a bit deeper while the opponents are building up from the back.
+On paper it looks just like Ambush: the same formation and nearly the same positions. What's different is who makes the runs. Only the MC and the SC go forward. Even the full backs hold their positions, though they still carry the ball up the wing when there's space. The wide forwards stay wide and look for them with through balls. The three midfielders run with the ball when they have space, and they drop a bit deeper while the opponents are building up from the back.
 
 **Download:** [Ambush Anywhere.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Anywhere.tct)
 
 - **Original database:** the same as Ambush, about 83 points in 30 matches against AI teams.
 - **October 2026 update:** about a point a season more than Ambush.
-- **Serie A on that update:** the one exception to "anywhere" ;) About 64 points, the same as Ambush.
+- **Serie A on that update:** the one exception to "anywhere". Don't use any version of Ambush there, but I'll find a way to crack that one too ;)
 
 Which one should you take? On the original database Ambush if you want your SC to be the star, because here the MC arrives in the box as well. On the data updates this one.
 
