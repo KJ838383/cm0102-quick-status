@@ -127,7 +127,7 @@ The version for the updated databases, built against the AI tactics from the Oct
 
 **Download:** [Ambush Unleashed.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Unleashed.tct)
 
-You load it the same way as Ambush. Don't expect the wild scores of the original database, though: goals are harder to come by on the updates, whatever you play.
+You load it the same way as Ambush.
 
 ### What's different
 
