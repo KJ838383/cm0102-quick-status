@@ -1,11 +1,11 @@
 # CM 01/02 tools
 
-Two small browser tools and a tactic for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
+Two small browser tools and two tactics for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
 
 - **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
 - **[Ambush](#ambush-4-3-1-2)** - a 4-3-1-2 tactic for the original database, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)).
-- **[Ambush Unleashed](#ambush-unleashed-3-1-3-1-2)** - the version for the updated databases, coming soon.
+- **[Ambush Unleashed](#ambush-unleashed-3-1-3-1-2)** - a 3-1-3-1-2, the version for the updated databases ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Unleashed.tct)).
 
 ## Squad quick status
 
@@ -123,13 +123,37 @@ A good ambush looks like nothing at all until it's too late. On paper it's just 
 
 ## Ambush Unleashed (3-1-3-1-2)
 
-The version for the updated databases. Coming soon.
+The version for the updated databases, built against the AI tactics from the October 2026 update. Playing on the original 3.9.68 database? Then take [Ambush](#ambush-4-3-1-2), it does better there.
+
+**Download:** [Ambush Unleashed.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Unleashed.tct)
+
+You load it the same way as Ambush. Don't expect the wild scores of the original database, though: goals are harder to come by on the updates, whatever you play.
+
+### What's different
+
+- One of the centre-backs has moved up and plays as a DMC. That gives the team one more man in midfield and more goals, and he still covers the centre-back when they break.
+- The strikers wait a little deeper when the ball is in front of the box. On the updates about three teams in four set an offside trap, and on the last line they'd be caught too often.
+
+### How it plays
+
+- A centre-back with two full-backs, a DMC, three central midfielders, an AMC and two strikers. No wingers, no arrows.
+- The strikers pull wide and stretch the defence, and the AMC and the midfielders attack the gap in front of goal.
+- DL and DR join in near the box. The centre-back and the DMC stay behind and guard against the break.
+- When the opponents have the ball, the strikers stay up front and wait for the counter. They only come back when it's in the middle of our own half.
+- On their goal kicks we crowd the middle, right in the path of the ball ([the goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207)).
+
+### Who to play where
+
+- **AMC:** a high Attacking Midfielder rating, Finishing, Off the Ball and Jumping. If the game lists him as a forward too (AM/F), leave Free Role on No. If he's only an AM, set it to Yes.
+- **DMC:** he plays Try Through Balls, so besides Tackling and Positioning he needs Passing.
+
+![Racing Santander line-up on the tactics screen](img/unleashed_lineup.jpg)
 
 ## Feedback
 
 Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status), [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher) and [Ambush](https://champman0102.co.uk/viewtopic.php?t=11259) (tactic). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
 
-For the tactic: your club and league, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
+For the tactics: your club and league, which database and data update, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
 
 ## Technical
 
