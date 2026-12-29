@@ -1,12 +1,11 @@
 # CM 01/02 tools
 
-Two small browser tools and two tactics for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
+Two small browser tools and a tactic for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
 
 - **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
-- **[Ambush](#ambush-tactic)** - a 4-3-3 tactic, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)).
-- **[Ambush Strikerless](#ambush-strikerless-tactic)** - the same tactic without a central striker ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Strikerless.tct)).
-- **[Ambush Anywhere](#ambush-anywhere-tactic)** - Ambush with different player instructions, for the original database and the data updates ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Anywhere.tct)).
+- **[Ambush](#ambush-4-3-1-2)** - a 4-3-1-2 tactic for the original database, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)).
+- **[Ambush Unleashed](#ambush-unleashed-3-1-3-1-2)** - the version for the updated databases, coming soon.
 
 ## Squad quick status
 
@@ -86,63 +85,51 @@ The second option, **Injury length only**, changes only how long injuries last; 
 
 The page checks the bytes at every place it changes. If your exe is a different version (`cm0102_GDI.exe` is not supported), nothing is changed.
 
-## Ambush (tactic)
+## Ambush (4-3-1-2)
 
-Formerly Husaria Ambush. A 4-3-3 built from scratch. Every position, with and without the ball, was drawn on an empty pitch, based on what I know about the match engine.
+A tactic for the original 3.9.68 database. Built from scratch, position by position, with and without the ball, based on what I know about the match engine.
 
 **Download:** [Ambush.tct](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)
 
-Playing on one of the data updates? Take [Ambush Anywhere](https://kj838383.github.io/cm0102-quick-status/Ambush%20Anywhere.tct). It works everywhere, except in Serie A on the update ;)
-
 1. Copy the file to the `Tactics` folder of your game.
-2. Load it on the tactics screen and pick your team. Everything is set in the file.
-3. Play the matches yourself if you can. On holiday your assistant changes mentality, counter attack and forward runs during the match, so you don't see the tactic as it is.
+2. Load it on the tactics screen and pick your team. Everything else is set in the file.
+3. Play the matches yourself if you can. On holiday your assistant changes mentality, counter attack and forward runs during the match.
 
 ### How it plays
 
-- Four at the back, three central midfielders, three strikers. No wingers, no arrows.
-- When you attack through the middle, FCL and FCR pull wide and the FC stays in front of goal. He gets more chances than anyone, so put your best finisher there, ideally one who can head the ball.
-- MCL and MCR run into the box, the MC stays behind them and holds the middle.
-- DL and DR hold back while you build up through the middle and join in near the box. When the ball is on a wing in their half, both go forward, the far one too, wide on his own side.
-- When the opponents have the ball, the back four and the three midfielders do the defending. The three strikers stay up front on the last line, spread across the pitch and ready to break. FCL and FC come back only for corners and free kicks near your goal.
-- On their goal kicks the strikers stand together in the middle, right in the path of the ball. Some of the goals come from the [goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207) in the game. Every tactic gets a few of those and this one is built to get more, but it isn't the main weapon. Most of its goals have nothing to do with it: the whole tactic is built to work in every match, home or away, against any opponent.
+- Four at the back, three central midfielders, an AMC and two strikers. No wingers, no arrows.
+- When you attack, the strikers pull wide and stretch the defence, and the AMC moves into the gap in front of goal. He's the one who scores the most.
+- MCL and MCR run into the box, the MC holds the middle.
+- DL and DR join in near the box. When the ball is on a wing, they both go forward.
+- When the opponents have the ball, the back four and the three midfielders defend. The strikers stay up front and wait for the counter. The AMC only drops back when they attack down a wing close to your goal.
+- On their goal kicks we crowd the middle, right in the path of the ball. Some of the goals come from the [goal kick bug](https://champman0102.co.uk/viewtopic.php?t=11207), but most of them have nothing to do with it.
 
-It should work in any league and with any club, big or small, on the original database and on the newer updates. The updates are harder for every tactic, because about three AI teams in four use the offside trap there, so expect about 10 points less a season. If it doesn't work with yours, that's exactly what I want to hear, best in the [forum thread](https://champman0102.co.uk/viewtopic.php?t=11259).
+### Who to play at AMC
+
+- He's the most important man in this tactic. He needs a high Attacking Midfielder rating, and the attributes to look for are Finishing (his teammates pass to him more often near the goal, and he's quicker to shoot), Off the Ball and Jumping.
+- **Free Role:** if the game lists him as a forward too (AM/F), leave it on No. If he's only an AM, set it to Yes. It helps almost half of these players a lot, and it rarely hurts anyone.
+
+### In the game
+
+W.B.A. won the English title with it: 35 wins in 38 matches, 107 points and 166 goals.
+
+![W.B.A. line-up on the tactics screen](img/ambush_lineup.jpg)
+
+![The final Premier Division table](img/ambush_table.jpg)
 
 ### Why the name?
 
-A good ambush looks like nothing at all until it's too late. On paper this is just another 4-3-3, and that's exactly what they should think ;)
+A good ambush looks like nothing at all until it's too late. On paper it's just another 4-3-1-2, and that's exactly what they should think ;)
 
-## Ambush Strikerless (tactic)
+## Ambush Unleashed (3-1-3-1-2)
 
-Formerly Husaria Wings. This is Ambush without a central striker. The SC slot is empty and the front three are FL, AMC and FR. With the ball they use the same spots as the strikers in Ambush. When the opponents have the ball, all three stay up front on the last line, a bit closer together than in Ambush, and the other seven defend.
-
-**Download:** [Ambush Strikerless.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Strikerless.tct)
-
-- The FL is the key man. With the ball he comes inside (arrow to FCL) and takes the striker's place in front of goal. Pick a forward who can play both on the left and in the middle.
-- The AMC (no arrow) covers the left side that the FL leaves.
-- The FR (arrow to FCR) keeps to the right and comes inside when the ball is on the other wing.
-- Keep these three together. With AML and AMR instead, or with an FCL in place of the AMC, it scores a lot less.
-
-Which one should you take? This one if your best scorer is a wide forward, Ambush if he's a classic central striker. On the original database there's hardly any difference between the two. On the newer updates Ambush is better, by about 3 points a season.
-
-## Ambush Anywhere (tactic)
-
-On paper it looks just like Ambush: the same formation and nearly the same positions. What's different is who makes the runs. Only the MC and the SC go forward. Even the full backs hold their positions, though they still carry the ball up the wing when there's space. The wide forwards stay wide and look for them with through balls. The three midfielders run with the ball when they have space, and they drop a bit deeper while the opponents are building up from the back.
-
-**Download:** [Ambush Anywhere.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Anywhere.tct)
-
-- **Original database:** the same as Ambush: about 2.75 points a match, on average for a strong, a mid-table and a weak club.
-- **October 2026 update:** about a point a season more than Ambush.
-- **Serie A on that update:** the one exception to "anywhere". Don't use any version of Ambush there, but I'll find a way to crack that one too ;)
-
-Which one should you take? On the original database Ambush if you want your SC to be the star, because here the MC arrives in the box as well. On the data updates this one.
+The version for the updated databases. Coming soon.
 
 ## Feedback
 
 Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status), [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher) and [Ambush](https://champman0102.co.uk/viewtopic.php?t=11259) (tactic). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
 
-For the tactics: your club and league, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
+For the tactic: your club and league, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
 
 ## Technical
 
