@@ -123,7 +123,7 @@ A good ambush looks like nothing at all until it's too late. On paper it's just 
 
 ## Ambush Unleashed (3-1-3-1-2)
 
-The version for the updated databases, built against the AI tactics from the October 2026 update. Playing on the original 3.9.68 database? Then take [Ambush](#ambush-4-3-1-2), it does better there.
+The version for the updated databases, built against the AI tactics from the October 2026 update. Playing on the original 3.9.68 database? It does just as well there: in [my league](https://champman0102.co.uk/viewtopic.php?t=11279) it's practically level with [Ambush](#ambush-4-3-1-2), and both are at the top of the table. So just pick the formation you like better.
 
 **Download:** [Ambush Unleashed.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Unleashed.tct)
 
