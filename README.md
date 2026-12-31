@@ -1,12 +1,13 @@
 # CM 01/02 tools
 
-Two small browser tools and two tactics for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
+Two small browser tools and four tactics for Championship Manager 01/02. The tools run entirely in your browser: the files you pick are only read and never uploaded anywhere.
 
 - **[Squad quick status](https://kj838383.github.io/cm0102-quick-status/squad_quick_status.html)** - open a save and see at a glance who needs a rest, who lacks match practice, who is unhappy, tired, low on morale or injured - in your clubs or any other club's.
 - **[Physio 5-20 patcher](https://kj838383.github.io/cm0102-quick-status/cm0102_physio_patcher.html)** (experimental) - patches your own `cm0102.exe` so that physio quality depends on Current Ability instead of being 20 for almost everyone.
 - **[Ambush](#ambush-4-3-1-2)** - a 4-3-1-2 tactic for the original database, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)).
 - **[Ambush Unleashed](#ambush-unleashed-3-1-3-1-2)** - a 3-1-3-1-2, the version for the updated databases ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Unleashed.tct)).
 - **[Ambush Central](#ambush-central-2-1-3-2-2)** - a 2-1-3-2-2 for the October 2026 update, the last of the series ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Central.tct)).
+- **[Nobody Home](#nobody-home-3-1-3-3-0)** - a 3-1-3-3-0 without strikers for the October 2026 update ([download](https://kj838383.github.io/cm0102-quick-status/Nobody%20Home.tct)).
 
 ## Squad quick status
 
@@ -165,6 +166,24 @@ You load it the same way as Ambush.
 - Mentality is Normal on purpose. On this update it does a little better than Attacking.
 
 ![Ambush Central line-up](img/central_lineup.jpg)
+
+## Nobody Home (3-1-3-3-0)
+
+A tactic without strikers for the October 2026 update. The idea of playing without them comes from lerio2 and his [Headless Diamond](https://champman0102.co.uk/viewtopic.php?t=11268). The back line is an ordinary one, though: a DL, a DC and a DR instead of three DMCs.
+
+In [my October 2026 league](https://champman0102.co.uk/viewtopic.php?t=11280) it's on 76.4 points after 57 seasons, practically level with the Headless Diamond and [Ambush Central](#ambush-central-2-1-3-2-2). On the original 3.9.68 database it gets 80.8, and Ambush and Ambush Unleashed are still better there.
+
+**Download:** [Nobody Home.tct](https://kj838383.github.io/cm0102-quick-status/Nobody%20Home.tct)
+
+You load it the same way as Ambush.
+
+- A centre-back with two full-backs, a DMC, three central midfielders and three AMs. No strikers, no wingers, no arrows.
+- The AMCL and the AMCR go wide on the last line and pull the centre-backs apart. The AMC and the three midfielders run into the gap and score three goals out of four.
+- DL and DR join in near the box. The centre-back and the DMC stay behind and guard against the break. When the opponents get near our box, everybody comes back.
+- **The three AMs:** the best choice is somebody the game lists as AM/F C. If yours is only an AM, set Free Role to Yes for him.
+- **On the original database** it did a little better with Forward Runs switched on for the AMCL and the AMCR.
+
+![Nobody Home line-up](img/nobody_home_lineup.jpg)
 
 ## Feedback
 
