@@ -7,7 +7,7 @@ Two small browser tools and four tactics for Championship Manager 01/02. The too
 - **[Ambush](#ambush-4-3-1-2)** - a 4-3-1-2 tactic for the original database, built from scratch ([download](https://kj838383.github.io/cm0102-quick-status/Ambush.tct)).
 - **[Ambush Unleashed](#ambush-unleashed-3-1-3-1-2)** - a 3-1-3-1-2, the version for the updated databases ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Unleashed.tct)).
 - **[Ambush Central](#ambush-central-2-1-3-2-2)** - a 2-1-3-2-2 for the October 2026 update, the last of the series ([download](https://kj838383.github.io/cm0102-quick-status/Ambush%20Central.tct)).
-- **[Nobody Home](#nobody-home-3-1-3-3-0)** - a 3-1-3-3-0 without strikers for the October 2026 update ([download](https://kj838383.github.io/cm0102-quick-status/Nobody%20Home.tct)).
+- **[Smoke Without Fire](#smoke-without-fire-3-1-3-3-0)** - a 3-1-3-3-0 without strikers for the October 2026 update ([download](https://kj838383.github.io/cm0102-quick-status/Smoke%20Without%20Fire.tct)).
 
 ## Squad quick status
 
@@ -167,23 +167,23 @@ You load it the same way as Ambush.
 
 ![Ambush Central line-up](img/central_lineup.jpg)
 
-## Nobody Home (3-1-3-3-0)
+## Smoke Without Fire (3-1-3-3-0)
 
-A tactic without strikers for the October 2026 update. The idea of playing without them comes from lerio2 and his [Headless Diamond](https://champman0102.co.uk/viewtopic.php?t=11268). The back line is an ordinary one, though: a DL, a DC and a DR instead of three DMCs.
+A tactic without strikers for the October 2026 update. The idea of playing without them comes from lerio2 and his [Headless Diamond](https://champman0102.co.uk/viewtopic.php?t=11268), but this one has no wingers and a proper back line: a DL, a DC and a DR.
 
-In [my October 2026 league](https://champman0102.co.uk/viewtopic.php?t=11280) it's on 76.4 points after 57 seasons, practically level with the Headless Diamond and [Ambush Central](#ambush-central-2-1-3-2-2). On the original 3.9.68 database it gets 80.8, and Ambush and Ambush Unleashed are still better there.
+In [my October 2026 league](https://champman0102.co.uk/viewtopic.php?t=11280) it's on 76.4 points after 57 seasons, close behind the Headless Diamond. On the original 3.9.68 database it gets 80.8, and Ambush and Ambush Unleashed are still better there.
 
-**Download:** [Nobody Home.tct](https://kj838383.github.io/cm0102-quick-status/Nobody%20Home.tct)
+**Download:** [Smoke Without Fire.tct](https://kj838383.github.io/cm0102-quick-status/Smoke%20Without%20Fire.tct)
 
 You load it the same way as Ambush.
 
 - A centre-back with two full-backs, a DMC, three central midfielders and three AMs. No strikers, no wingers, no arrows.
-- The AMCL and the AMCR go wide on the last line and pull the centre-backs apart. The AMC and the three midfielders run into the gap and score three goals out of four.
+- The AMCL and the AMCR go wide on the last line, and the centre-backs stay with them more than with anybody else. The AMC and the three midfielders run into the gap and score three goals out of four.
 - DL and DR join in near the box. The centre-back and the DMC stay behind and guard against the break. When the opponents get near our box, everybody comes back.
-- **The three AMs:** the best choice is somebody the game lists as AM/F C. If yours is only an AM, set Free Role to Yes for him.
+- **The three AMs:** use players the game lists as AM/F C. In my league a central AM pays only for his Attacking Midfielder rating, in your game his Attacker rating counts too. Without the right players take about 2 points off the result on the original database, and almost 3 on the update. If a player is only an AM, Free Role on Yes often helps.
 - **On the original database** it did a little better with Forward Runs switched on for the AMCL and the AMCR.
 
-![Nobody Home line-up](img/nobody_home_lineup.jpg)
+![Smoke Without Fire line-up](img/smoke_without_fire_lineup.jpg)
 
 ## Feedback
 
