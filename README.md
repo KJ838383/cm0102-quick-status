@@ -153,7 +153,7 @@ You load it the same way as Ambush.
 
 ## Ambush Central (2-1-3-2-2)
 
-The last one of the Ambush series, built for the October 2026 update. In [my October 2026 league](https://champman0102.co.uk/viewtopic.php?t=11280) it's on 76.4 points after 74 seasons, between lerio2's [Headless Diamond](https://champman0102.co.uk/viewtopic.php?t=11268) and [Ambush Unleashed](#ambush-unleashed-3-1-3-1-2). Playing on the original 3.9.68 database? Stay with Ambush or Ambush Unleashed.
+The last one of the Ambush series, built for the October 2026 update. In [my October 2026 league](https://champman0102.co.uk/viewtopic.php?t=11280) it's on 76.7 points after 59 seasons, practically level with lerio2's [Headless Diamond](https://champman0102.co.uk/viewtopic.php?t=11268) and ahead of [Ambush Unleashed](#ambush-unleashed-3-1-3-1-2). Playing on the original 3.9.68 database? Stay with Ambush or Ambush Unleashed.
 
 **Download:** [Ambush Central.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Central.tct)
 
