@@ -153,7 +153,7 @@ You load it the same way as Ambush.
 
 ## Ambush Central (2-1-3-2-2)
 
-The last one of the Ambush series, built for the October 2026 update. In [my October 2026 league](https://champman0102.co.uk/viewtopic.php?t=11280) it's on 76.7 points after 59 seasons, practically level with lerio2's [Headless Diamond](https://champman0102.co.uk/viewtopic.php?t=11268) and ahead of [Ambush Unleashed](#ambush-unleashed-3-1-3-1-2). Playing on the original 3.9.68 database? Stay with Ambush or Ambush Unleashed.
+The last one of the Ambush series, built for the October 2026 update. In [my October 2026 league](https://champman0102.co.uk/viewtopic.php?t=11280) it's on 76.6 points after 59 seasons, practically level with lerio2's [Headless Diamond](https://champman0102.co.uk/viewtopic.php?t=11268) and ahead of [Ambush Unleashed](#ambush-unleashed-3-1-3-1-2). Playing on the original 3.9.68 database? Stay with Ambush or Ambush Unleashed.
 
 **Download:** [Ambush Central.tct](https://kj838383.github.io/cm0102-quick-status/Ambush%20Central.tct)
 
@@ -161,7 +161,7 @@ You load it the same way as Ambush.
 
 - Two centre-backs, a DMC, three central midfielders, two AMs and two strikers. No full-backs, no wingers, no arrows.
 - The strikers pull wide and take the centre-backs with them. The MC and both AMs run into the gap.
-- Only the two centre-backs and the DMC stay behind, so it's an open game: 114 goals scored and 40 conceded in 30 matches.
+- Only the two centre-backs and the DMC stay behind, so it's an open game: 114 goals scored and 39 conceded in 30 matches.
 - Mentality is Normal on purpose. On this update it does a little better than Attacking.
 
 ![Ambush Central line-up](img/central_lineup.jpg)
