@@ -168,7 +168,7 @@ You load it the same way as Ambush.
 
 ## Feedback
 
-Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status), [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher), [Ambush](https://champman0102.co.uk/viewtopic.php?t=11259) and [Ambush Unleashed](https://champman0102.co.uk/viewtopic.php?t=11278) (tactics). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
+Welcome, preferably in the forum threads: [SEASON-FATIGUE COUNTER and STAMINA thread](https://champman0102.co.uk/viewtopic.php?t=11197) (Squad quick status), [STAFF guide](https://champman0102.co.uk/viewtopic.php?t=11198) (Physio patcher), [Ambush](https://champman0102.co.uk/viewtopic.php?t=11259), [Ambush Unleashed](https://champman0102.co.uk/viewtopic.php?t=11278) and [Ambush Central](https://champman0102.co.uk/viewtopic.php?t=11285) (tactics). For Squad quick status: if a player's numbers do not match what you see in the game, send the player and the dates and I will check them against the code.
 
 For the tactics: your club and league, which database and data update, your exe or patch, the final table (points, goals for and against), and whether you played the matches yourself or went on holiday.
 
